@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CloudNet Demo - 7COM2008</title>
+  <style>
+    :root { --bg:#0f1b2d; --panel:#16263d; --accent:#4da3ff; --text:#e8eef6; --muted:#9fb3c8; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+           background:var(--bg); color:var(--text); line-height:1.6; }
+    header { background:linear-gradient(135deg,#16263d,#1f3a5f); padding:60px 24px; text-align:center;
+             border-bottom:3px solid var(--accent); }
+    header h1 { font-size:2.4rem; margin-bottom:10px; }
+    header p { color:var(--muted); font-size:1.1rem; }
+    .wrap { max-width:860px; margin:0 auto; padding:40px 24px; }
+    section { background:var(--panel); border-radius:10px; padding:28px 30px; margin-bottom:24px;
+              border:1px solid #24395a; }
+    section h2 { color:var(--accent); margin-bottom:12px; font-size:1.4rem; }
+    ul { margin:10px 0 0 22px; }
+    li { margin-bottom:6px; }
+    .grid { display:flex; flex-wrap:wrap; gap:16px; }
+    .card { flex:1 1 220px; background:#1b2f4d; border-radius:8px; padding:18px; }
+    .card h3 { color:var(--accent); font-size:1.05rem; margin-bottom:6px; }
+    footer { text-align:center; padding:30px; color:var(--muted); font-size:0.9rem;
+             border-top:1px solid #24395a; }
+    code { background:#0b1420; padding:2px 6px; border-radius:4px; color:#8fd0ff; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>CloudNet Demo</h1>
+    <p>A static site served from the cloud and fetched inside an emulated network</p>
+  </header>
+
+  <div class="wrap">
+    <section>
+      <h2>About this site</h2>
+      <p>This page is a simple static website hosted on a cloud platform (Render). It was built to
+      demonstrate how a host inside an emulated Mininet network can reach a real service on the public
+      internet. Host <code>H1</code> connects out through a NAT gateway and retrieves this very page
+      using a command-line browser in its xterm.</p>
+    </section>
+
+    <section>
+      <h2>How it works</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>1. Cloud</h3>
+          <p>The site lives in a GitHub repository and is deployed as a static site on Render, which gives it a public URL.</p>
+        </div>
+        <div class="card">
+          <h3>2. Network</h3>
+          <p>A Mininet topology of three switches and two hosts connects to the internet through a NAT node.</p>
+        </div>
+        <div class="card">
+          <h3>3. Access</h3>
+          <p>H1 opens an xterm and fetches this page over HTTP, proving end-to-end connectivity from the emulated host to the cloud.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>What this demonstrates</h2>
+      <ul>
+        <li>Static-site deployment from a source repository to a managed cloud host</li>
+        <li>Outbound internet access from an emulated host via network address translation</li>
+        <li>Fetching and viewing a remote web page from the command line</li>
+      </ul>
+    </section>
+  </div>
+
+  <footer>
+    <p>7COM2008 Wireless, Mobile and Cloud Networking &middot; Task 3 Cloud Services Demo</p>
+  </footer>
+</body>
+</html>
